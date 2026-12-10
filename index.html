@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolso — Resumo Mensal</title>
+
+  <!-- Tailwind CSS (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configuração do Tailwind: cores da marca puxadas das variáveis definidas em styles.css
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: 'var(--brand-50)',  100: 'var(--brand-100)', 200: 'var(--brand-200)',
+              300: 'var(--brand-300)', 400: 'var(--brand-400)', 500: 'var(--brand-500)',
+              600: 'var(--brand-600)', 700: 'var(--brand-700)', 800: 'var(--brand-800)',
+              900: 'var(--brand-900)'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-slate-100 font-sans text-slate-900 antialiased">
+
+  <div class="min-h-screen">
+
+    <!-- ===================== CABEÇALHO ===================== -->
+    <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <!-- Logo -->
+        <div class="flex items-center gap-2.5">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white shadow-sm shadow-brand-600/30">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2" />
+              <path d="M21 7H8a2 2 0 0 0 0 4h13" />
+              <circle cx="16.5" cy="13" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <p class="text-sm font-bold tracking-tight">Bolso</p>
+            <p class="text-[11px] font-medium text-slate-400">Controle de gastos</p>
+          </div>
+        </div>
+
+        <!-- Ações do topo -->
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Notificações"
+                  class="relative grid h-9 w-9 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-brand-500">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+          </button>
+
+          <!-- Botão "Adicionar gasto" (desktop) -->
+          <button type="button"
+                  class="hidden items-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-brand-600/30 transition hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:inline-flex">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Adicionar gasto
+          </button>
+
+          <span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-bold text-white" aria-hidden="true">G</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== CONTEÚDO ===================== -->
+    <main class="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
+
+      <!-- Saudação + seletor de mês -->
+      <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Olá, Gustavo 👋</p>
+          <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Resumo do mês</h1>
+        </div>
+
+        <div class="inline-flex items-center gap-1 self-start rounded-full border border-slate-200 bg-white p-1 shadow-sm sm:self-auto">
+          <button type="button" aria-label="Mês anterior"
+                  class="grid h-8 w-8 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-brand-500">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <span class="min-w-[9rem] text-center text-sm font-semibold">Dezembro 2026</span>
+          <button type="button" aria-label="Próximo mês"
+                  class="grid h-8 w-8 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-brand-500">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+
+        <!-- ---------- COLUNA ESQUERDA ---------- -->
+        <div class="space-y-5 lg:col-span-2">
+
+          <!-- Cartão: total gasto / orçamento -->
+          <section class="hero-gradient relative overflow-hidden rounded-3xl p-6 text-white shadow-lg shadow-brand-900/20 sm:p-7">
+            <div class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+            <div class="pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-black/10 blur-2xl"></div>
+
+            <div class="relative">
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-medium text-white/80">Total gasto em dezembro</p>
+                <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold">
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M7 7v10h10" /></svg>
+                  12% vs. novembro
+                </span>
+              </div>
+
+              <p class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+                R$ 2.847<span class="text-2xl font-semibold text-white/80 sm:text-3xl">,90</span>
+              </p>
+
+              <!-- Barra de orçamento -->
+              <div class="mt-6">
+                <div class="mb-2 flex items-center justify-between text-xs font-medium text-white/80">
+                  <span>Orçamento do mês</span>
+                  <span>R$ 2.847,90 de R$ 4.000,00</span>
+                </div>
+                <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/20" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="71% do orçamento utilizado">
+                  <div class="progress-fill h-full rounded-full bg-white" style="width: 71%"></div>
+                </div>
+                <p class="mt-2 text-xs text-white/75">Ainda restam <span class="font-semibold text-white">R$ 1.152,10</span> para gastar neste mês.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Mini-indicadores -->
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">Gastos registrados</p>
+              <p class="mt-1 text-xl font-bold">38</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">Média por dia</p>
+              <p class="mt-1 text-xl font-bold">R$ 94,93</p>
+            </div>
+            <div class="col-span-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:col-span-1">
+              <p class="text-xs font-medium text-slate-500">Maior categoria</p>
+              <p class="mt-1 text-xl font-bold">Moradia</p>
+            </div>
+          </div>
+
+          <!-- Gastos por categoria -->
+          <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="mb-5 flex items-center justify-between">
+              <h2 class="text-base font-bold">Gastos por categoria</h2>
+              <a href="#" class="text-sm font-semibold text-brand-600 transition hover:text-brand-700">Ver tudo</a>
+            </div>
+
+            <ul class="space-y-5">
+              <!-- Moradia -->
+              <li>
+                <div class="mb-1.5 flex items-center gap-3">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-600" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
+                  </span>
+                  <div class="flex-1">
+                    <div class="flex items-baseline justify-between">
+                      <p class="text-sm font-semibold">Moradia</p>
+                      <p class="text-sm font-bold">R$ 1.100,00</p>
+                    </div>
+                    <p class="text-xs text-slate-400">39% dos gastos</p>
+                  </div>
+                </div>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div class="progress-fill h-full rounded-full bg-amber-500" style="width: 39%"></div>
+                </div>
+              </li>
+
+              <!-- Alimentação -->
+              <li>
+                <div class="mb-1.5 flex items-center gap-3">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-600" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>
+                  </span>
+                  <div class="flex-1">
+                    <div class="flex items-baseline justify-between">
+                      <p class="text-sm font-semibold">Alimentação</p>
+                      <p class="text-sm font-bold">R$ 742,40</p>
+                    </div>
+                    <p class="text-xs text-slate-400">26% dos gastos</p>
+                  </div>
+                </div>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div class="progress-fill h-full rounded-full bg-rose-500" style="width: 26%"></div>
+                </div>
+              </li>
+
+              <!-- Transporte -->
+              <li>
+                <div class="mb-1.5 flex items-center gap-3">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-600" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2" /><circle cx="6.5" cy="16.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" /></svg>
+                  </span>
+                  <div class="flex-1">
+                    <div class="flex items-baseline justify-between">
+                      <p class="text-sm font-semibold">Transporte</p>
+                      <p class="text-sm font-bold">R$ 410,00</p>
+                    </div>
+                    <p class="text-xs text-slate-400">14% dos gastos</p>
+                  </div>
+                </div>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div class="progress-fill h-full rounded-full bg-sky-500" style="width: 14%"></div>
+                </div>
+              </li>
+
+              <!-- Lazer -->
+              <li>
+                <div class="mb-1.5 flex items-center gap-3">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-600" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg>
+                  </span>
+                  <div class="flex-1">
+                    <div class="flex items-baseline justify-between">
+                      <p class="text-sm font-semibold">Lazer</p>
+                      <p class="text-sm font-bold">R$ 355,50</p>
+                    </div>
+                    <p class="text-xs text-slate-400">13% dos gastos</p>
+                  </div>
+                </div>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div class="progress-fill h-full rounded-full bg-violet-500" style="width: 13%"></div>
+                </div>
+              </li>
+
+              <!-- Saúde -->
+              <li>
+                <div class="mb-1.5 flex items-center gap-3">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-600" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+                  </span>
+                  <div class="flex-1">
+                    <div class="flex items-baseline justify-between">
+                      <p class="text-sm font-semibold">Saúde</p>
+                      <p class="text-sm font-bold">R$ 240,00</p>
+                    </div>
+                    <p class="text-xs text-slate-400">8% dos gastos</p>
+                  </div>
+                </div>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div class="progress-fill h-full rounded-full bg-emerald-500" style="width: 8%"></div>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- ---------- COLUNA DIREITA: últimos gastos ---------- -->
+        <div class="lg:col-span-1">
+          <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:sticky lg:top-24">
+            <div class="mb-4 flex items-center justify-between">
+              <h2 class="text-base font-bold">Últimos gastos</h2>
+              <a href="#" class="text-sm font-semibold text-brand-600 transition hover:text-brand-700">Ver todos</a>
+            </div>
+
+            <ul class="scroll-area -mr-2 max-h-[30rem] space-y-1 overflow-y-auto pr-2 lg:max-h-[34rem]">
+              <!-- Item -->
+              <li class="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-slate-50">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-600" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold">Supermercado Pão de Açúcar</p>
+                  <p class="text-xs text-slate-400">Alimentação · 07 dez</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-slate-800">− R$ 184,50</span>
+                  <button type="button" aria-label="Editar gasto"
+                          class="grid h-8 w-8 place-items-center rounded-lg text-slate-400 opacity-0 transition hover:bg-brand-50 hover:text-brand-600 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-500 group-hover:opacity-100">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                  </button>
+                </div>
+              </li>
+
+              <li class="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-slate-50">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-600" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2" /><circle cx="6.5" cy="16.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold">Posto Shell</p>
+                  <p class="text-xs text-slate-400">Transporte · 06 dez</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-slate-800">− R$ 210,00</span>
+                  <button type="button" aria-label="Editar gasto"
+                          class="grid h-8 w-8 place-items-center rounded-lg text-slate-400 opacity-0 transition hover:bg-brand-50 hover:text-brand-600 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-500 group-hover:opacity-100">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                  </button>
+                </div>
+              </li>
+
+              <li class="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-slate-50">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-600" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold">Netflix</p>
+                  <p class="text-xs text-slate-400">Lazer · 05 dez</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-slate-800">− R$ 55,90</span>
+                  <button type="button" aria-label="Editar gasto"
+                          class="grid h-8 w-8 place-items-center rounded-lg text-slate-400 opacity-0 transition hover:bg-brand-50 hover:text-brand-600 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-500 group-hover:opacity-100">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                  </button>
+                </div>
+              </li>
+
+              <li class="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-slate-50">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-600" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold">Farmácia São Paulo</p>
+                  <p class="text-xs text-slate-400">Saúde · 04 dez</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-slate-800">− R$ 42,30</span>
+                  <button type="button" aria-label="Editar gasto"
+                          class="grid h-8 w-8 place-items-center rounded-lg text-slate-400 opacity-0 transition hover:bg-brand-50 hover:text-brand-600 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-500 group-hover:opacity-100">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                  </button>
+                </div>
+              </li>
+
+              <li class="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-slate-50">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-600" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold">Aluguel</p>
+                  <p class="text-xs text-slate-400">Moradia · 03 dez</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-slate-800">− R$ 1.100,00</span>
+                  <button type="button" aria-label="Editar gasto"
+                          class="grid h-8 w-8 place-items-center rounded-lg text-slate-400 opacity-0 transition hover:bg-brand-50 hover:text-brand-600 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-500 group-hover:opacity-100">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                  </button>
+                </div>
+              </li>
+
+              <li class="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-slate-50">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-600" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold">iFood</p>
+                  <p class="text-xs text-slate-400">Alimentação · 02 dez</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-slate-800">− R$ 68,90</span>
+                  <button type="button" aria-label="Editar gasto"
+                          class="grid h-8 w-8 place-items-center rounded-lg text-slate-400 opacity-0 transition hover:bg-brand-50 hover:text-brand-600 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-500 group-hover:opacity-100">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== BOTÃO FLUTUANTE (mobile) ===================== -->
+  <button type="button"
+          class="fixed bottom-24 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/40 transition hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:hidden"
+          aria-label="Adicionar gasto">
+    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+  </button>
+
+  <!-- ===================== NAVEGAÇÃO INFERIOR (mobile) ===================== -->
+  <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/90 backdrop-blur lg:hidden" aria-label="Navegação principal">
+    <ul class="mx-auto flex max-w-md items-center justify-around px-2 py-2.5">
+      <li>
+        <a href="#" class="flex flex-col items-center gap-1 px-3 text-brand-600" aria-current="page">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
+          <span class="text-[11px] font-semibold">Início</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="flex flex-col items-center gap-1 px-3 text-slate-400 transition hover:text-slate-600">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" /></svg>
+          <span class="text-[11px] font-medium">Gastos</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="flex flex-col items-center gap-1 px-3 text-slate-400 transition hover:text-slate-600">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+          <span class="text-[11px] font-medium">Relatórios</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="flex flex-col items-center gap-1 px-3 text-slate-400 transition hover:text-slate-600">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+          <span class="text-[11px] font-medium">Perfil</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+</body>
+</html>
