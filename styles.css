@@ -1,0 +1,80 @@
+/* =========================================================
+   Bolso — Resumo Mensal | Estilos personalizados
+   Tailwind cuida do layout/utilitários (via CDN no index.html).
+   Este arquivo guarda: fonte, cores da marca, gradiente,
+   barra de rolagem e pequenos refinamentos.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---- Cores da marca (fonte única, reutilizadas no Tailwind) ---- */
+:root {
+  --brand-50:  #ecfdf5;
+  --brand-100: #d1fae5;
+  --brand-200: #a7f3d0;
+  --brand-300: #6ee7b7;
+  --brand-400: #34d399;
+  --brand-500: #10b981;
+  --brand-600: #059669;
+  --brand-700: #047857;
+  --brand-800: #065f46;
+  --brand-900: #064e3b;
+}
+
+/* ---- Base ---- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---- Gradiente do cartão principal (total gasto) ---- */
+.hero-gradient {
+  background-image: linear-gradient(135deg, var(--brand-800) 0%, var(--brand-600) 55%, #0d9488 100%);
+}
+
+/* ---- Animação de preenchimento das barras ---- */
+.progress-fill {
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Barra de rolagem discreta na lista de gastos ---- */
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* ---- Foco acessível para quem navega por teclado ---- */
+:focus-visible {
+  outline: none;
+}
+
+/* ---- Respeita quem prefere menos movimento ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .progress-fill {
+    transition: none;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
